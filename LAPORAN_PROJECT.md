@@ -57,6 +57,7 @@ KosKita merupakan aplikasi web sederhana untuk membantu pengelolaan kamar kos. A
 
 ### 9. Identitas Pengembang
 Nama: najwa husna 
+
 NIM: 25210368  
 Kelas/Rombel: A  
 Mata Kuliah: Rekayasa Perangkat Lunak (RPL)
