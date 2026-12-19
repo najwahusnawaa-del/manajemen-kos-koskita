@@ -43,9 +43,6 @@ def init_db():
             FOREIGN KEY(room_id) REFERENCES rooms(id)
         );
         """)
-        if not con.execute("SELECT id FROM users WHERE username='admin'").fetchone():
-            con.execute("INSERT INTO users(username,password,role) VALUES(?,?,?)",
-                        ("admin", "admin123", "admin"))
         if con.execute("SELECT COUNT(*) FROM rooms").fetchone()[0] == 0:
             con.executemany(
                 "INSERT INTO rooms(name,location,price,status,description) VALUES(?,?,?,?,?)",
