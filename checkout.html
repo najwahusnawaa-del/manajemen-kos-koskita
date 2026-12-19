@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Checkout Kamar{% endblock %}
+{% block content %}
+<div class="checkout-grid"><section class="panel"><p class="eyebrow">PEMESANAN</p><h1>Checkout Kamar</h1>
+<p class="muted">Lengkapi data berikut untuk mengajukan pemesanan kamar.</p>
+<form method="post" class="form">
+<label>Nama Penyewa<input name="tenant_name" required></label>
+<label>Nomor Telepon<input name="phone" type="tel" required placeholder="08xxxxxxxxxx"></label>
+<label>Durasi Sewa (bulan)<input name="duration" type="number" min="1" max="24" value="1" required></label>
+<button class="btn primary full">Konfirmasi Pemesanan</button>
+</form></section>
+<aside class="panel summary"><div class="room-visual">🛏️</div><h2>{{ room.name }}</h2><p class="muted">📍 {{ room.location }}</p><p>{{ room.description }}</p><hr><span class="muted">Harga sewa per bulan</span><p class="price">Rp {{ "{:,.0f}".format(room.price).replace(",", ".") }}</p><p class="hint">Total biaya dihitung dari harga per bulan × durasi sewa.</p></aside></div>
+{% endblock %}

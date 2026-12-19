@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Login Admin{% endblock %}
+{% block content %}
+<div class="form-wrap">
+  <p class="eyebrow">AREA ADMIN</p><h1>Login</h1><p class="muted">Masuk untuk mengelola data kamar dan laporan.</p>
+  <form method="post" class="form">
+    <label>Username<input name="username" required autocomplete="username"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn primary full" type="submit">Masuk</button>
+  </form>
+  <p class="hint">Akun demo: <b>admin</b> · Password: <b>admin123</b></p>
+</div>
+{% endblock %}

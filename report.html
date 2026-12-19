@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Laporan Project{% endblock %}
+{% block content %}
+<p class="eyebrow">REKAPITULASI</p><h1>Laporan Pemesanan Kos</h1>
+<div class="stats">
+<div class="stat"><span>Jumlah Pemesanan</span><strong>{{ summary.jumlah }}</strong></div>
+<div class="stat"><span>Total Nilai Pemesanan</span><strong>Rp {{ "{:,.0f}".format(summary.nilai).replace(",", ".") }}</strong></div>
+<div class="stat"><span>Pendapatan Dikonfirmasi</span><strong>Rp {{ "{:,.0f}".format(summary.pendapatan).replace(",", ".") }}</strong></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Penyewa</th><th>Kamar</th><th>Telepon</th><th>Durasi</th><th>Total</th><th>Status</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td>{{ b.created_at }}</td><td>{{ b.tenant_name }}</td><td>{{ b.room_name }}</td><td>{{ b.phone }}</td><td>{{ b.duration }} bulan</td><td>Rp {{ "{:,.0f}".format(b.total).replace(",", ".") }}</td><td>{{ b.status }}</td></tr>{% else %}<tr><td colspan="7" class="empty">Belum ada data laporan.</td></tr>{% endfor %}
+</tbody></table></div>
+<button class="btn secondary print-hide" onclick="window.print()">Cetak / Simpan PDF</button>
+{% endblock %}

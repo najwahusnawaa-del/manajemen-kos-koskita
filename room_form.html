@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if room else 'Tambah' }} Kamar{% endblock %}
+{% block content %}
+<div class="form-wrap wide"><p class="eyebrow">DATA KAMAR</p><h1>{{ 'Edit' if room else 'Tambah' }} Kamar</h1>
+<form method="post" class="form">
+<label>Nama Kamar<input name="name" required value="{{ room.name if room else '' }}"></label>
+<label>Lokasi<input name="location" required placeholder="Contoh: Lantai 1" value="{{ room.location if room else '' }}"></label>
+<label>Harga per Bulan (Rp)<input type="number" name="price" min="1" required value="{{ room.price if room else '' }}"></label>
+<label>Status<select name="status"><option {{ 'selected' if not room or room.status=='Tersedia' else '' }}>Tersedia</option><option {{ 'selected' if room and room.status=='Terisi' else '' }}>Terisi</option></select></label>
+<label>Deskripsi<textarea name="description" rows="3">{{ room.description if room else '' }}</textarea></label>
+<div class="actions"><button class="btn primary">Simpan Data</button><a class="btn secondary" href="{{ url_for('rooms') }}">Batal</a></div>
+</form></div>
+{% endblock %}

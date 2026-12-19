@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<p class="eyebrow">RINGKASAN PENGELOLAAN</p><h1>Dashboard Admin</h1>
+<div class="stats">
+  <div class="stat"><span>Total Kamar</span><strong>{{ total_rooms }}</strong></div>
+  <div class="stat"><span>Kamar Tersedia</span><strong>{{ available }}</strong></div>
+  <div class="stat"><span>Total Pemesanan</span><strong>{{ total_bookings }}</strong></div>
+  <div class="stat"><span>Pendapatan Dikonfirmasi</span><strong>Rp {{ "{:,.0f}".format(revenue).replace(",", ".") }}</strong></div>
+</div>
+<div class="section-head"><h2>Pemesanan Terbaru</h2><a class="btn secondary" href="{{ url_for('report') }}">Lihat Laporan</a></div>
+<div class="table-wrap"><table><thead><tr><th>Nama</th><th>Kamar</th><th>Telepon</th><th>Durasi</th><th>Total</th><th>Status</th><th>Ubah Status</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td>{{ b.tenant_name }}</td><td>{{ b.room_name }}</td><td>{{ b.phone }}</td><td>{{ b.duration }} bln</td><td>Rp {{ "{:,.0f}".format(b.total).replace(",", ".") }}</td><td>{{ b.status }}</td><td>
+<form method="post" action="{{ url_for('booking_status', booking_id=b.id) }}" class="inline-form">
+<select name="status"><option {{ 'selected' if b.status=='Menunggu' else '' }}>Menunggu</option><option {{ 'selected' if b.status=='Dikonfirmasi' else '' }}>Dikonfirmasi</option><option {{ 'selected' if b.status=='Dibatalkan' else '' }}>Dibatalkan</option></select><button class="btn tiny primary">Simpan</button>
+</form></td></tr>{% else %}<tr><td colspan="7" class="empty">Belum ada pemesanan.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
