@@ -37,7 +37,6 @@ Manajemen kos membutuhkan pencatatan kamar, harga sewa, data penyewa, pemesanan,
 7. Admin membuka halaman laporan untuk melihat rekap data.
 
 ### 6. Rancangan Database
-- **users:** menyimpan akun admin.
 - **rooms:** menyimpan nama kamar, lokasi, harga, status, dan deskripsi.
 - **bookings:** menyimpan penyewa, kamar yang dipesan, nomor telepon, durasi, total biaya, tanggal, dan status pemesanan.
 
@@ -57,7 +56,7 @@ Manajemen kos membutuhkan pencatatan kamar, harga sewa, data penyewa, pemesanan,
 KosKita merupakan aplikasi web sederhana untuk membantu pengelolaan kamar kos. Aplikasi sudah mencakup halaman utama, login admin, pengelolaan data kamar, checkout, dashboard, dan laporan. Aplikasi dapat dikembangkan lebih lanjut dengan pembayaran online, unggah foto kamar, pencarian kamar, serta keamanan akun yang lebih baik.
 
 ### 9. Identitas Pengembang
-Nama: ........................................  
-NIM: .........................................  
-Kelas/Rombel: ................................  
+Nama: najwa husna 
+NIM: 25210368  
+Kelas/Rombel: A  
 Mata Kuliah: Rekayasa Perangkat Lunak (RPL)
